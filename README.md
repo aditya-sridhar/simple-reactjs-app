@@ -1,77 +1,153 @@
-# Simple React JS Project
+# 🛒 Shop – Shopping Management System
 
-## What is the use of this Repo
+![Shop Logo](src/assets/logo.svg)
 
-This Project is a Simple ReactJS Project which demonstrates the following
-1. Creating a Component in React
-2. Making HTTP calls
-3. Communicating between parent and child component
-4. Using Bootstrap along with React
-5. Using Basic Routing in React
+## Table of Contents
+- [Project Overview](#project-overview)
+- [Architecture Diagram](#architecture-diagram)
+- [Main Technologies](#main-technologies)
+- [Project Structure](#project-structure)
+- [Setup & Run Instructions](#setup--run-instructions)
+- [Environment and Config Files](#environment-and-config-files)
+- [Workflow – Main Screens](#workflow--main-screens)
+- [Visual Demo](#visual-demo)
+- [Contact](#contact)
 
-The project Template can be used to build bigger projects
+---
 
-## Live Application URL
+## Project Overview
 
-### https://aditya-sridhar.github.io/simple-reactjs-app
-This URL has the application deployed in
+A smart shopping and order management system with a modern UI, ASP.NET server for categories, and Node.js server for orders. The system demonstrates Redux, Entity Framework, MongoDB, and a complete order workflow.
 
-## Prerequisites
+---
 
-### Install Node JS
-Refer to https://nodejs.org/en/ to install nodejs
+## Architecture Diagram
 
-### Install create-react-app
-Install create-react-app npm package globally. This will help to easily run the project and also build the source files easily. Use the following command to install create-react-app
-
-```bash
-npm install -g create-react-app
-```
-## Live Application URL
-
-The Application is deployed in https://aditya-sridhar.github.io/simple-reactjs-app
-
-Click on the link to see the application
-
-## Cloning and Running the Application in local
-
-Clone the project into local
-
-Install all the npm packages. Go into the project folder and type the following command to install all npm packages
-
-```bash
-npm install
+```mermaid
+graph TD
+    A[User] -->|Browser| B[Client - React + Redux]
+    B -->|API| C[Categories Server - ASP.NET 8]
+    B -->|API| D[Orders Server - Node.js Express]
+    C -->|Entity Framework| E[(SQL Server)]
+    D -->|Mongoose| F[(MongoDB)]
 ```
 
-In order to run the application Type the following command
+---
 
-```bash
-npm start
+## Main Technologies
+
+- **Frontend:** React, Redux Toolkit, Vite
+- **Backend:** ASP.NET 8 (C#) + Entity Framework Core, Node.js + Express, MongoDB (Mongoose)
+- **Other Tools:** Axios, dotenv, JSON config
+
+---
+
+## Project Structure
+
+```
+.
+├── src/                # React client code
+├── dotnet-server/      # ASP.NET server (categories)
+├── server/             # Node.js server (orders)
+├── public/             # Static files
+├── screenshots/        # Screenshots for documentation
+├── README.md           # This file
+└── ...
 ```
 
-The Application Runs on **localhost:3000**
+---
 
-## Application design
+## Setup & Run Instructions
 
-#### Components
+1. **Set Environment Variables:**
+   - Update `env.default.json` in `public/` (client) and `appsettings.json` / `appsettings.Development.json` in `dotnet-server/` with your SQL Server credentials.
+   - In the Node server (`server/config/database.js`), update the MongoDB URI, username, and password.
 
-1. **Customers** Component : This Component displays a list of customers. This Component gets the data from a json file in assets folder
+2. **Install Dependencies:**
+   - Client:
+     ```bash
+     cd src
+     npm install
+     ```
+   - Node Server:
+     ```bash
+     cd server
+     npm install
+     ```
+   - Dotnet Server:
+     ```bash
+     cd dotnet-server
+     dotnet restore
+     ```
 
-2. **CustomerDetails** Component : This Component Displays the details of the selected customer. This Component gets its data from a json file in assets folder as well. This Component is the Child Component of *Customers* Component
+3. **Run the Applications:**
+   - Client:
+     ```bash
+     npm run dev
+     ```
+   - Node Server:
+     ```bash
+     node server.js
+     ```
+   - Dotnet Server:
+     ```bash
+     dotnet run
+     ```
 
-#### HTTP client
+---
 
-**axios** library is used to make HTTP Calls
+## Environment and Config Files
 
-#### URL
+- **env.default.json** (`public/`):  Client-side environment variables (API URLs)
+- **appsettings.json / appsettings.Development.json** (`dotnet-server/`):  SQL Server connection settings
+- **server/config/database.js**:  MongoDB connection settings
 
-The application has just one url /customerlist which ties to *Customers* Component
+---
 
-## Resources
+## Workflow – Main Screens
 
-**create-react-app** : The following link has all the commands that can be used with create-react-app
-https://github.com/facebook/create-react-app
+### 1. Shopping List Screen
+- Loads categories from the ASP.NET server on page load.
+- User selects a category, product, and quantity.
+- Clicking "Add to Cart" adds the product to the shopping cart.
 
-**ReactJS** : Refer to https://reactjs.org/ to understand the concepts of ReactJS
+![Shopping List Example](screenshots/shopping-list.png)
 
-**React Bootstrap** : Refer to https://react-bootstrap.github.io/getting-started/introduction/ to understand how to use React Bootstrap
+### 2. Order Summary Screen
+- Proceed to order summary, fill in customer details (name, address, email).
+- Displays all selected products.
+- Clicking "Confirm Order" sends the order to the Node.js server (saved in MongoDB).
+
+![Order Summary Example](screenshots/order-summary.png)
+
+### 3. Order Success Screen
+- Shows a success message and confirmation details.
+- Option to start a new order.
+
+![Order Success Example](screenshots/order-success.png)
+
+---
+
+## Visual Demo
+
+> **Add up-to-date screenshots to the `screenshots/` folder**
+
+- ![Shopping List Example](screenshots/shopping-list.png)
+- ![Order Summary Example](screenshots/order-summary.png)
+- ![Order Success Example](screenshots/order-success.png)
+
+---
+
+## Contact
+
+For questions or feedback:
+[Insert your email or link here]
+
+---
+
+Good luck!
+**Shop** 🚀
+
+---
+
+*Feel free to add code snippets, configuration examples, or update with images/links as needed.*
