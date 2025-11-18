@@ -3,7 +3,7 @@ import Panel from 'react-bootstrap/lib/Panel'
 import Button from 'react-bootstrap/lib/Button'
 import CustomerDetails from './CustomerDetails'
 // Видалено: import axios from 'axios'
-import { getCustomerListData } from '../services/CustomerService'; // <-- Новий імпорт
+import { getCustomerListData } from './services/CustomerService';
 
 export default class Customers extends Component {
 

@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import Panel from 'react-bootstrap/lib/Panel'
 // Видалено: import axios from 'axios'
-import { getCustomerDetailData } from '../services/CustomerService';
+import { getCustomerDetailData } from './services/CustomerService';
 
 // This Component is a child Component of Customers Component
 export default class CustomerDetails extends Component {
