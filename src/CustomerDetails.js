@@ -1,6 +1,8 @@
 import React, { Component } from 'react';
-import Panel from 'react-bootstrap/lib/Panel'
-// Видалено: import axios from 'axios'
+// OLD: import Panel from 'react-bootstrap/lib/Panel'
+// NEW: Використовуємо прямий імпорт для кращого Tree Shaking
+import { Panel } from 'react-bootstrap';
+// Використовуємо функцію з сервісу, створеного в попередньому PR
 import { getCustomerDetailData } from './services/CustomerService';
 
 // This Component is a child Component of Customers Component
@@ -25,7 +27,7 @@ export default class CustomerDetails extends Component {
         }
     }
 
-    // Function to Load the customerdetails data from json. - тепер використовує сервіс
+    // Function to Load the customerdetails data from json.
     getCustomerDetails = (id) => {
         getCustomerDetailData(id).then(response => {
             this.setState({customerDetails: response})
